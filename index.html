@@ -26,9 +26,11 @@
     const nota = document.getElementById("nota");
     if (datos) {
       boton.href = datos.enlace;
+      const dia = new Date(`${datos.fecha}T12:00:00`).toLocaleDateString("es-ES",
+        { weekday: "short", day: "numeric", month: "short" });
       boton.textContent = `⏰ Poner alarma ${datos.hora}`;
       boton.hidden = false;
-      nota.textContent = datos.etiqueta;
+      nota.textContent = `${dia} · ${datos.etiqueta}`;
     } else {
       nota.textContent = "Este enlace no trae una alarma válida.";
     }
