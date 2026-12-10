@@ -18,19 +18,27 @@
   <main>
     <a id="boton" class="boton" hidden></a>
     <p id="nota"></p>
+    <p id="aviso"></p>
   </main>
   <script type="module">
-    import { leer } from "./alarma.mjs";
+    import { leer, textoDias } from "./alarma.mjs";
     const datos = leer(location.hash);
     const boton = document.getElementById("boton");
     const nota = document.getElementById("nota");
+    const aviso = document.getElementById("aviso");
     if (datos) {
       boton.href = datos.enlace;
       const dia = new Date(`${datos.fecha}T12:00:00`).toLocaleDateString("es-ES",
         { weekday: "short", day: "numeric", month: "short" });
-      boton.textContent = `⏰ Poner alarma ${datos.hora}`;
       boton.hidden = false;
-      nota.textContent = `${dia} · ${datos.etiqueta}`;
+      if (datos.dias) {
+        boton.textContent = `⏰ Poner alarma semanal ${datos.hora}`;
+        nota.textContent = `${textoDias(datos.dias)} desde el ${dia} · ${datos.etiqueta}`;
+        aviso.textContent = "Tócalo una sola vez: cada toque crea otra alarma.";
+      } else {
+        boton.textContent = `⏰ Poner alarma ${datos.hora}`;
+        nota.textContent = `${dia} · ${datos.etiqueta}`;
+      }
     } else {
       nota.textContent = "Este enlace no trae una alarma válida.";
     }
